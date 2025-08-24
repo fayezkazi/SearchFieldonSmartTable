@@ -1,0 +1,72 @@
+<mvc:View
+    controllerName="my.searchsmarttable.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns:smartvariants="sap.ui.comp.smartvariants"
+    xmlns:smarttable="sap.ui.comp.smarttable"
+    xmlns:smartfilterbar="sap.ui.comp.smartfilterbar"
+    xmlns:table="sap.ui.table"
+    displayBlock="true"
+    xmlns="sap.m"
+>
+    <Page
+        id="page"
+        title="{i18n>title}"
+    >
+        <customHeader>
+            <Bar>
+                <contentLeft>
+                    <Title text="{i18n>title}" />
+                </contentLeft>
+                <contentRight>
+                    <SearchField
+                        id="idFrontendSearch"
+                        placeholder="Search in table data... (Ctrl+F like search)"
+                        width="22rem"
+                        search="onFrontendSearch"
+                        liveChange="onFrontendSearch"
+                        showRefreshButton="true"
+                        tooltip="Search across all columns in the loaded data"
+                    />
+                </contentRight>
+            </Bar>
+        </customHeader>
+        <content>
+            <smartfilterbar:SmartFilterBar
+                id="idFilterBar"
+                entitySet="TableFieldsSet"
+                useToolbar="true"
+                showGoOnFB="true"
+                showClearOnFB="true"
+                persistencyKey="SmartFilterBarPersistencyKey"
+            >
+                <smartfilterbar:controlConfiguration>
+                    <smartfilterbar:ControlConfiguration
+                        id="idTableNameFilter"
+                        key="TableName"
+                        visible="true"
+                        label="Table Name"
+                        visibleInAdvancedArea="true">
+
+                    </smartfilterbar:ControlConfiguration>
+                </smartfilterbar:controlConfiguration>
+            </smartfilterbar:SmartFilterBar>
+            <smarttable:SmartTable
+                id="idSmartTable"
+                entitySet="TableFieldsSet"
+                smartFilterId="idFilterBar"
+                tableType="ResponsiveTable"
+                useVariantManagement="true"
+                useTablePersonalisation="true"
+                enableAutoBinding="false"
+                showRowCount="true"
+                header="Smart Table"
+                enableExport="true"
+                persistencyKey="SmartTablePersistencyKey"
+                initiallyVisibleFields="TableName,Field,TableField,Description"
+            >
+
+            </smarttable:SmartTable>
+        </content>
+    </Page>
+</mvc:View>
